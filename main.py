@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""news-image-20261204 entrypoint: place the rendered front page where the
-grader reads it.
+"""Entrypoint for the 4 December 2026 news-image entry.
 
-The image (entry.png) is drawn by render.py in this repository; this
-program only copies it to the output directory. Deterministic: the same
-bytes out on every run.
+render.py has already drawn the day's front page into entry.png beside
+this file. This script's only job is to hand that image to the grader:
+it copies entry.png into the output directory. The copy is exact, so
+every run produces identical bytes.
 """
 
 import os
 import shutil
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-OUT = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+BASE = Path(__file__).resolve().parent
+TARGET = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+NAME = "entry.png"
 
 
-def main():
-    src = HERE / "entry.png"
-    OUT.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(src, OUT / "entry.png")
+def main() -> None:
+    TARGET.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(BASE / NAME, TARGET / NAME)
 
 
 if __name__ == "__main__":
